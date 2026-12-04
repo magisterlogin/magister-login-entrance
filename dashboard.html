@@ -214,19 +214,6 @@ async function loadData() {
       wordt op het dashboard weergegeven.
     */
 
-    const demoData = Array.isArray(data)
-      ? data.filter(function(item) {
-
-          return (
-            item &&
-            item.username === "TESTUSER" &&
-            typeof item.password === "string" &&
-            item.password.startsWith("DEMO-")
-          );
-
-        })
-      : [];
-
 
     if (demoData.length === 0) {
 
