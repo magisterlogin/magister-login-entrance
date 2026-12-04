@@ -212,8 +212,8 @@ async function loadData() {
       return (
         "<div class='record'>" +
         "<strong>Demo " + (index + 1) + "</strong><br>" +
-        "Gebruiker: " + safe(item.username) + "<br>" +
-        "Testwachtwoord: " + safe(item.password) + "<br>" +
+        "Gebruiker: " + (item.username) + "<br>" +
+        "Testwachtwoord: " + (item.password) + "<br>" +
         "Tijd: " + safe(item.time || "Onbekend") +
         "</div>"
       );
