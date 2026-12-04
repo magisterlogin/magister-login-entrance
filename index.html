@@ -276,10 +276,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value;
 
-    if (username !== "TESTUSER" || !password.startsWith("DEMO-")) {
-      result.textContent = "Demo afgewezen. Gebruik TESTUSER en een DEMO-wachtwoord.";
-      result.style.display = "block";
-      return;
     }
 
     result.textContent = "Demo-invoer wordt verzonden...";
