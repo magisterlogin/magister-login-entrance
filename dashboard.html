@@ -192,90 +192,39 @@ function safe(value) {
 
 
 async function loadData() {
-
-  status.textContent =
-    "Demo-invoer wordt opgehaald...";
-
+  status.textContent = "Demo-invoer wordt opgehaald...";
   try {
-
-    const response = await fetch(
-      API + "/demo-data"
-    );
-
+    const response = await fetch(API + "/demo-data");
     if (!response.ok) {
       throw new Error("Serverfout");
     }
 
     const data = await response.json();
+    const list = Array.isArray(data) ? data : (data.demoData || []);
 
-    /*
-      Extra controle:
-      alleen de toegestane demo-gebruiker
-      wordt op het dashboard weergegeven.
-    */
-
-
-    if (demoData.length === 0) {
-
-      records.innerHTML =
-        "<div class='empty'>" +
-        "Nog geen demo-invoer ontvangen." +
-        "</div>";
-
-      status.textContent =
-        "Verbonden met de demoserver.";
-
+    if (list.length === 0) {
+      records.innerHTML = "<div class='empty'>Nog geen demo-invoer ontvangen.</div>";
+      status.textContent = "Verbonden met de demoserver.";
       return;
     }
 
+    records.innerHTML = list.map(function(item, index) {
+      return (
+        "<div class='record'>" +
+        "<strong>Demo " + (index + 1) + "</strong><br>" +
+        "Gebruiker: " + safe(item.username) + "<br>" +
+        "Testwachtwoord: " + safe(item.password) + "<br>" +
+        "Tijd: " + safe(item.time || "Onbekend") +
+        "</div>"
+      );
+    }).join("");
 
-    records.innerHTML = demoData.map(
-      function(item, index) {
-
-        return (
-          "<div class='record'>" +
-
-          "<strong>Demo " +
-          (index + 1) +
-          "</strong><br>" +
-
-          "Gebruiker: " +
-          safe(item.username) +
-          "<br>" +
-
-          "Testwachtwoord: " +
-          safe(item.password) +
-          "<br>" +
-
-          "Tijd: " +
-          safe(item.time || "Onbekend") +
-
-          "</div>"
-        );
-
-      }
-    ).join("");
-
-
-    status.textContent =
-      demoData.length +
-      " demo-invoer gevonden.";
-
-
+    status.textContent = list.length + " demo-invoer gevonden.";
   } catch (error) {
-
-    records.innerHTML =
-      "<div class='empty'>" +
-      "De demo-server kon niet worden bereikt." +
-      "</div>";
-
-    status.textContent =
-      "Geen verbinding met de demoserver.";
-
+    records.innerHTML = "<div class='empty'>De demo-server kon niet worden bereikt.</div>";
+    status.textContent = "Geen verbinding met de demoserver.";
     console.error(error);
-
   }
-
 }
 
 
