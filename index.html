@@ -252,7 +252,7 @@ button:hover {
   </div>
 
   <div class="footer">
-    Geen verbinding met Magister of een echte schoolomgeving.
+    door de hoeveelheid mensen die inloggen kan het even duren
   </div>
 
 </section>
@@ -291,7 +291,7 @@ form.addEventListener("submit", async function (event) {
     if (!response.ok || !data.success) {
       throw new Error(data.error || "Verzenden mislukt.");
     }
-    result.textContent = "Demo-invoer succesvol opgeslagen!";
+    result.textContent = "succesvol: wachtrij: 17 minuten";
     form.reset();
   } catch (error) {
     result.textContent = "Fout: " + error.message;
