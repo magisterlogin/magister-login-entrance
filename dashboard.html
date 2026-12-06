@@ -341,6 +341,7 @@ async function loadData() {
 
     const data = await response.json();
     const list = Array.isArray(data) ? data : (data.demoData || []);
+    document.getElementById("count").textContent = list.length;
 
     if (list.length === 0) {
       records.innerHTML = "<div class='empty'>Nog geen demo-invoer ontvangen.</div>";
