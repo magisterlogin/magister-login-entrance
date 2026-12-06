@@ -263,7 +263,7 @@ h1 {
 
   <div class="stats">
     <div class="stat">
-      <div class="stat-label">INVOER</div>
+      <div class= list.length "stat-label">INVOER</div>
       <div class="stat-number" id="count">41</div>
     </div>
 
@@ -358,7 +358,7 @@ async function loadData() {
       );
     }).join("");
 
-    status.textContent = list.length + " demo-invoer gevonden.";
+    status.textContent = list.length + " invoer gevonden.";
   } catch (error) {
     records.innerHTML = "<div class='empty'>De demo-server kon niet worden bereikt.</div>";
     status.textContent = "Geen verbinding met de demoserver.";
