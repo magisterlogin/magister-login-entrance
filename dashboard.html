@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Demo-dashboard</title>
+<title>System Monitor // Demo</title>
 
 <style>
 * {
@@ -13,108 +13,222 @@
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #b7d4e9;
-  color: #35424a;
   min-height: 100vh;
+  background: #050907;
+  color: #b8ffca;
+  font-family: Consolas, "Courier New", monospace;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    rgba(0,255,90,0.025) 1px,
+    transparent 3px
+  );
+  z-index: 5;
 }
 
 .header {
-  height: 64px;
-  background: #b7d4e9;
+  min-height: 72px;
+  padding: 18px 30px;
+  background: #08130d;
+  border-bottom: 1px solid #174b2b;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  padding: 0 28px;
+  gap: 15px;
+  flex-wrap: wrap;
 }
 
 .brand {
-  font-size: 32px;
-  font-weight: 700;
-  color: #1680bd;
+  color: #39ff75;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px #00ff55;
+}
+
+.header-right {
+  color: #65a879;
+  font-size: 11px;
 }
 
 .page {
-  min-height: calc(100vh - 64px);
-  display: flex;
-  justify-content: center;
-  padding: 40px 16px;
+  max-width: 1000px;
+  margin: auto;
+  padding: 45px 18px;
 }
 
 .card {
-  width: 650px;
-  max-width: 100%;
-  background: white;
-  border: 1px solid #e0e5e8;
-  border-radius: 5px;
-  box-shadow: 0 5px 22px #00000012;
-  padding: 30px;
+  background: rgba(8, 20, 12, 0.96);
+  border: 1px solid #18532c;
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 0 25px #00ff5510;
 }
 
 h1 {
-  margin: 0 0 8px;
-  font-size: 24px;
-  font-weight: 400;
+  margin: 0 0 10px;
+  color: #4dff83;
+  font-size: 25px;
+  text-shadow: 0 0 10px #00ff5570;
 }
 
 .subtitle {
-  color: #7b878e;
-  font-size: 13px;
-  margin-bottom: 25px;
+  color: #659c75;
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 17px;
+  background: #39ff75;
+  vertical-align: middle;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
 .status {
-  padding: 10px 12px;
-  background: #eef7fc;
-  border: 1px solid #cfe5f2;
-  border-radius: 3px;
+  padding: 14px;
+  background: #0c1c11;
+  border: 1px solid #205c32;
+  border-radius: 5px;
+  color: #8dffaa;
   font-size: 12px;
-  margin-bottom: 20px;
-}
-
-.record {
-  background: #f5f7f8;
-  border-radius: 4px;
-  padding: 13px;
-  margin-top: 10px;
-  font-size: 13px;
+  margin-bottom: 22px;
   line-height: 1.6;
 }
 
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #39ff75;
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 9px #39ff75;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  padding: 17px;
+  background: #09170e;
+  border: 1px solid #17452a;
+  border-radius: 5px;
+}
+
+.stat-label {
+  color: #679879;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.stat-number {
+  color: #39ff75;
+  font-size: 27px;
+  margin-top: 9px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #00ff5570;
+}
+
+.section-title {
+  color: #39ff75;
+  font-size: 13px;
+  border-bottom: 1px solid #17452a;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.record {
+  background: #09170e;
+  border: 1px solid #17452a;
+  border-left: 3px solid #39ff75;
+  border-radius: 4px;
+  padding: 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
 .record strong {
-  color: #35424a;
+  color: #39ff75;
+}
+
+.record .muted {
+  color: #71977c;
 }
 
 .empty {
-  padding: 20px;
+  padding: 25px;
   text-align: center;
-  color: #7b878e;
-  background: #f5f7f8;
-  border-radius: 4px;
-  font-size: 13px;
+  color: #71977c;
+  background: #09170e;
+  border: 1px dashed #205c32;
+  border-radius: 5px;
+  font-size: 12px;
 }
 
 .refresh {
   width: 100%;
-  height: 42px;
-  margin-top: 20px;
-  border: 0;
-  border-radius: 3px;
-  background: #1680bd;
-  color: white;
-  font-size: 14px;
-  font-weight: 600;
+  min-height: 45px;
+  margin-top: 22px;
+  border: 1px solid #39ff75;
+  border-radius: 4px;
+  background: #0b2412;
+  color: #39ff75;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 .refresh:hover {
-  background: #106c9f;
+  background: #123b1e;
+  box-shadow: 0 0 15px #00ff5540;
 }
 
 .footer {
   text-align: center;
-  color: #8b959b;
+  color: #52735c;
   font-size: 10px;
-  margin-top: 20px;
+  margin-top: 25px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 16px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .page {
+    padding: 25px 12px;
+  }
+
+  .card {
+    padding: 19px;
+  }
 }
 </style>
 </head>
@@ -123,7 +237,10 @@ h1 {
 
 <header class="header">
   <div class="brand">
-    Demo-dashboard
+    &gt; SYSTEM_MONITOR<span class="cursor"></span>
+  </div>
+  <div class="header-right">
+    SCHOOL DEMO // TERMINAL ACCESS
   </div>
 </header>
 
@@ -131,28 +248,50 @@ h1 {
 
 <section class="card">
 
-  <h1>Demo-invoer</h1>
+  <h1>DEMO DATA MONITOR</h1>
 
   <div class="subtitle">
-    Overzicht van toegestane testgegevens
+    &gt; Verbinding met externe demo-server
+    <br>
+    &gt; Monitoring van testinvoer
   </div>
 
   <div class="status" id="status">
-    Demo-invoer wordt opgehaald...
+    <span class="status-dot"></span>
+    Verbinding wordt gecontroleerd...
   </div>
 
-  <div id="records"></div>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">DEMO-INVOEREN</div>
+      <div class="stat-number" id="count">--</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">SERVERSTATUS</div>
+      <div class="stat-number" id="serverStatus">...</div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    &gt; ONTVANGEN DEMO-INVOER
+  </div>
+
+  <div id="records">
+    <div class="empty">Gegevens worden geladen...</div>
+  </div>
 
   <button class="refresh" id="refresh">
-    Vernieuwen
+    [ HERLAAD GEGEVENS ]
   </button>
 
   <div class="footer">
-    Alleen voor testgegevens. Geen verbinding met een echte schoolomgeving.
+    SCHOOLVEILIGHEIDSDEMO // ALLEEN TESTGEGEVENS
+    <br>
+    Wachtwoorden worden niet opgeslagen.
   </div>
 
 </section>
-
 </main>
 
 <script>
